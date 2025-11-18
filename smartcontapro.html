@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SmartConta Pro — Investigación y Herramientas Contables</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===========================
+       BASE / VARIABLES
+       =========================== */
+    :root{
+      --bg: #071026;
+      --card: #0f1724;
+      --muted: #9fb7c9;
+      --accent1: #38d4c9;
+      --accent2: #7c3aed;
+      --glass: rgba(255,255,255,0.04);
+      --radius: 14px;
+      --fw-regular: 400;
+      --fw-bold: 700;
+      --font: 'Poppins', sans-serif;
+    }
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family:var(--font);
+      background:linear-gradient(180deg,#02040a 0%,var(--bg) 60%);
+      color:#e6f0fa;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* ===========================
+       NAVBAR
+       =========================== */
+    .navbar{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      z-index:9999;
+      background:rgba(5,10,18,0.6);
+      backdrop-filter:blur(8px);
+      border-bottom:1px solid rgba(255,255,255,0.03);
+      padding:14px 20px;
+    }
+    .nav-inner{
+      max-width:1300px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      gap:24px;
+    }
+    .nav-logo{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      font-weight:800;
+      font-size:1.15rem;
+      letter-spacing:0.6px;
+      color:var(--accent1);
+    }
+    .nav-logo .tag{
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:#071026;
+      padding:6px 10px;
+      border-radius:10px;
+      font-weight:800;
+      font-size:.85rem;
+      box-shadow:0 8px 30px rgba(124,58,237,0.12);
+    }
+    .nav-links{
+      margin-left:auto;
+      display:flex;
+      gap:18px;
+      align-items:center;
+      list-style:none;
+      padding:0;
+    }
+    .nav-links a{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      font-size:0.95rem;
+      padding:8px 10px;
+      border-radius:8px;
+      transition:all .18s ease;
+    }
+    .nav-links a:hover{
+      color:#fff;
+      transform:translateY(-2px);
+      box-shadow:0 8px 30px rgba(124,58,237,0.06);
+    }
+    .nav-links.mover{ margin-left:120px; }
+
+    /* ===========================
+       HERO
+       =========================== */
+
+    @keyframes fadeUp{
+      0% { opacity:0; transform:translateY(28px); }
+      100%{ opacity:1; transform:translateY(0); }
+    }
+    @keyframes glow{
+      0%{ text-shadow:0 0 0px rgba(56,212,201,0); }
+      50%{ text-shadow:0 0 18px rgba(56,212,201,0.6); }
+      100%{ text-shadow:0 0 0px rgba(56,212,201,0); }
+    }
+    @keyframes float{
+      0%{ transform:translateY(0); }
+      50%{ transform:translateY(-6px); }
+      100%{ transform:translateY(0); }
+    }
+    @keyframes softZoom{
+      0%{ transform:scale(0.94); opacity:0; }
+      100%{ transform:scale(1); opacity:1; }
+    }
+
+    .particles{
+      position:absolute;
+      inset:0;
+      overflow:hidden;
+      z-index:0;
+    }
+    .particle{
+      position:absolute;
+      border-radius:50%;
+      animation:floatUp linear infinite;
+    }
+    @keyframes floatUp{
+      0%{ transform:translateY(0); opacity:0; }
+      10%{ opacity:1; }
+      100%{ transform:translateY(-140vh); opacity:0; }
+    }
+
+    header.hero{
+      min-height:80vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:120px 24px 80px;
+      position:relative;
+      text-align:center;
+      z-index:1;
+      animation: softZoom 1.2s ease forwards;
+    }
+
+    .hero-card{
+      max-width:1200px;
+      width:100%;
+      background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:34px;
+      box-shadow:0 10px 50px rgba(2,6,23,0.7);
+      border:1px solid rgba(255,255,255,0.03);
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:28px;
+      align-items:center;
+      position:relative;
+    }
+
+    .hero-left{
+      animation:fadeUp 1.2s ease forwards;
+      animation-delay:.15s;
+      position:relative;
+      z-index:2;
+    }
+    .hero-left h1{
+      margin:0 0 8px;
+      font-size:2.45rem;
+      line-height:1.02;
+      font-weight:800;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:glow 3.8s ease-in-out infinite;
+    }
+    .hero-left p.lead{
+      margin:12px 0 18px;
+      color:var(--muted);
+      font-size:1.05rem;
+      max-width:720px;
+    }
+
+    .hero-cta{ display:flex; gap:12px; flex-wrap:wrap; }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 18px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:700;
+      text-decoration:none;
+      border:none;
+    }
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent2),var(--accent1));
+      color:#071026;
+      box-shadow:0 10px 36px rgba(79,209,197,0.12);
+    }
+    .btn-outline{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+    }
+
+
+
+
+/* Ajustes para hero-right */
+.hero-right .stat {
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+/* Cada par (pregunta + respuesta) en dos filas alineadas */
+.hero-right .stat div {
+  display: grid;
+  grid-template-columns: max-content auto; /* alinea verticalmente */
+  grid-template-rows: auto auto;           /* pregunta arriba, respuesta abajo */
+  margin-bottom: 10px;
+}
+
+/* Pregunta (arriba) */
+.hero-right .stat small {
+  grid-column: 1 / 3;       /* ocupa todo el ancho */
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 1px;
+}
+
+/* Respuesta (abajo alineada) */
+.hero-right .stat strong {
+  grid-column: 1 / 3;       /* todas alineadas en la misma columna */
+  font-weight: 400;
+  color: #ffffff;
+}
+
+
+    /* SECCIONES */
+    .container{
+      max-width:1200px;
+      margin:40px auto;
+      padding:0 20px 80px;
+    }
+    section.card{
+      background:var(--card);
+      border-radius:14px;
+      padding:26px;
+      margin-bottom:22px;
+      border:1px solid rgba(255,255,255,0.02);
+      box-shadow:0 8px 30px rgba(2,6,23,0.6);
+    }
+
+    .grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .grid-2{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+
+    h2.section-title{ margin:0 0 14px; font-size:1.25rem; color:#fff; }
+    .lead-muted{ color:var(--muted); margin-bottom:12px; }
+
+    .widget-demo{
+      background:linear-gradient(180deg,rgba(124,58,237,0.06),rgba(79,209,197,0.02));
+      padding:18px;
+      border-radius:12px;
+      border:1px solid rgba(124,58,237,0.06);
+    }
+
+    footer{
+      color:var(--muted);
+      text-align:center;
+      padding:34px 18px;
+      margin-top:28px;
+      border-top:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* Ajuste para scroll con navbar fija */
+    section[id]{ scroll-margin-top:110px; }
+
+    @media(max-width:980px){
+      .hero-card{ grid-template-columns:1fr; padding:20px; }
+      .grid-3{ grid-template-columns:1fr; }
+      .grid-2{ grid-template-columns:1fr; }
+      .nav-links.mover{ margin-left:40px; }
+      section[id]{ scroll-margin-top:90px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="brand">SmartConta</span>
+        <span class="tag">Pro</span>
+      </div>
+
+      <ul class="nav-links mover">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#research">Investigación</a></li>
+        <li><a href="#partida">Sistema de verificacion</a></li>
+        <li><a href="#editor">Editor Asientos</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="particles"></div>
+
+    <div class="hero-card">
+      <div class="hero-left">
+        <h1>SmartConta <span style="font-weight:600">Pro</span><br>
+          <small style="font-size:.62rem;color:var(--muted)">Investigación · Herramientas · Formación</small>
+        </h1>
+
+        <p class="lead">
+          Version diseñado para la exploración, experimentación y diseño de tecnologías digitales contables, con un enfoque en automatización, análisis avanzado y herramientas de apoyo al registro financiero.
+        </p>
+
+    
+
+        <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap;">
+          <small style="color:var(--muted)">Enlaces rápidos:</small>
+          <a href="#partida" class="btn btn-outline">Sistema de verificacion de asientos →</a>
+          <a href="#editor" class="btn btn-outline">Editor de Asientos →</a>
+        </div>
+      </div>
+
+    <aside class="hero-right">
+
+  <div class="stat">
+    <div>
+      <small><strong>Nodo Blockchain</strong></small>
+      <strong>Nodo híbrido EVM / SHA-256</strong>
+    </div>
+
+    <div>
+      <small><strong>Contratos inteligentes</strong></small>
+      <strong>AuditLedger v1.2</strong>
+    </div>
+  </div>
+
+  <div class="stat">
+    <div>
+      <small><strong>Lenguaje de programación</strong></small>
+      <strong>Solidity</strong>
+    </div>
+
+    <div>
+      <small><strong>Infraestructura</strong></small>
+      <strong>Web3.js + ethers.js</strong>
+    </div>
+  </div>
+
+</aside>
+
+
+
+        <div style="margin-top:14px;">
+          <h4>Enfoque Pro</h4>
+          <p style="color:var(--muted)">Investigación de ML, reglas tributarias y UX contable.</p>
+          <a class="btn btn-primary" href="#research">Ir a investigación</a>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main class="container">
+
+    <section id="overview" class="card">
+      <h2 class="section-title">¿Qué es SmartConta Pro?</h2>
+      <p class="lead-muted">
+        Es una plataforma dedicada a crear e integrar tecnologías avanzadas para la automatización contable.
+      </p>
+
+      <div class="grid-3" style="margin-top:12px;">
+        <div class="card widget-demo">
+          <h4>Mapa de Integraciones</h4>
+          <p style="color:var(--muted)">Conexión con módulos especializados, servicios de datos, editor contable online, componentes experimentales de análisis financiero y soporte de integración con infraestructura blockchain.</p>
+        </div>
+
+        <div class="card">
+          <h4>Métricas</h4>
+          <ul style="color:var(--muted)">
+            <li>Rendimiento: 0.2s por operación</li>
+            <li>Precisión estimada: 99%</li>
+            <li>Formatos de exportación: JSON / CSV / PDF</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>Roadmap Pro</h4>
+          <p style="color:var(--muted)">Investigación → Desarrollo → Beta → Implementación.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" class="card">
+      <h2 class="section-title">Investigación y tecnologías</h2>
+      <p class="lead-muted">
+        Tecnologías de blockchain para validación y seguridad, integración de componentes web en HTML, CSS y JavaScript, y desarrollo de interfaces educativas para procesos contables.
+      </p>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="card">
+          <h4>Publicaciones / Papers</h4>
+      <a class="app-links" href="https://medium.com/@gryde159/sistema-de-verificaci%C3%B3n-de-asientos-contables-basado-en-blockchain-implementado-sobre-la-red-681e7e1c8543?postPublishedType=initial" target="_blank">Investigacion sobre la verificacion de asientos mediante la blockchain →</a>     
+
+
+      <a class="app-links" href="https://medium.com/@gryde159/investigaci%C3%B3n-dise%C3%B1o-y-arquitectura-del-editor-de-asientos-contables-online-dentro-de-la-3e865c33e66e?postPublishedType=initialhttps%3A%2F%2Fmedium.com%2F%2Finvestigaci%C3%B3n-dise%C3%B1o-y-arquitectura-del-editor-de-asientos-contables-online-dentro-de-la-3e865c33e66e%3FpostPublishedType%3Dinitial" target="_blank">Investigacion de sobre editor de asientos online →</a>
+        </div>
+
+        <div class="card">
+          <h4>Datasets y simuladores</h4>
+          <p style="color:var(--muted)">Datasets sintéticos y casos contables simulados.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="partida" class="card">
+      <h2 class="section-title">Sistema de verificacion de asientos mediante blockchain (Prototipo)</h2>
+      <p class="lead-muted">Se realizó un proceso de investigación, diseño y desarrollo para crear esta tecnología, la cual actualmente se encuentra en fase de pruebas y validación.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>Demo rápida</h4>
+          <div class="widget-demo">
+            <p style="color:var(--muted)">.</p>
+            <div style="margin-top:10px;">
+              <a class="app-links" href="https://smartconta-9d33.vercel.app/" target="_blank">Sistema de verificacion →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Descripcion</h4>
+          <p style="color:var(--muted)">El sistema de verificacion de conprbantes online registra el deudor, acreedor y un tercer asiento criptográfico, genera un hash, lo envía a la blockchain y valida la operación dentro de la red.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="editor" class="card">
+      <h2 class="section-title">Editor de Asientos Contables</h2>
+      <p class="lead-muted">Crear, editar, validar y gestionar asientos contables en línea.
+Permite añadir, modificar o eliminar asientos de forma rápida, y exportarlos en PDF o CSV con un solo clic.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>Características</h4>
+          <ul style="color:var(--muted)">
+            <li>Importa tus asientos</li>
+            <li>Edita, borra y crea</li>
+            <li>Exporta en formato pdf o csv</li>
+          </ul>
+        </div>
+
+        <div class="card widget-demo">
+          <h4>Acceso al editor</h4>
+          <a class="app-links" href="https://smartcontal-urh5.vercel.app/" target="_blank">Abrir editor de asientos →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="card">
+      <h2 class="section-title">Características Pro</h2>
+
+      <div class="grid-3">
+        <div class="card">
+          <h4>Automatización</h4>
+          <p style="color:var(--muted)">Reglas contables inteligentes.</p>
+        </div>
+
+        <div class="card">
+          <h4>Seguridad</h4>
+          <p style="color:var(--muted)">Backups y cifrado.</p>
+        </div>
+
+        <div class="card">
+          <h4>Integraciones</h4>
+          <p style="color:var(--muted)">APIs y ERPs externos.</p>
+        </div>
+      </div>
+    </section>
+
+     
+
+    
+  </main>
+
+  <footer>
+    <small>SmartConta Pro — © 2025 IESTP Castilla</small>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Scroll con compensación
+    (function(){
+      const offset = 92;
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', function(e){
+          const target = document.getElementById(this.getAttribute('href').slice(1));
+          if(target){
+            e.preventDefault();
+            const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top, behavior:'smooth' });
+          }
+        });
+      });
+    })();
+
+    // Animación entrada secciones
+    (function(){
+      const sections = document.querySelectorAll('section.card');
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(ent=>{
+          if(ent.isIntersecting){
+            ent.target.style.transform = 'translateY(0)';
+            ent.target.style.opacity = 1;
+          }
+        });
+      }, { threshold: 0.12 });
+
+      sections.forEach(s=>{
+        s.style.transform = 'translateY(18px)';
+        s.style.opacity = 0;
+        obs.observe(s);
+      });
+    })();
+
+    // Partículas decorativas
+    (function(){
+      const container = document.querySelector('.particles');
+      const total = 26;
+      for(let i=0; i<total; i++){
+        const p = document.createElement('span');
+        p.classList.add('particle');
+
+        const size = Math.random()*4 + 3;
+        p.style.width = size+"px";
+        p.style.height = size+"px";
+        p.style.left = Math.random()*100+"%";
+        p.style.bottom = "-20px";
+        p.style.animationDuration = (Math.random()*6 + 6)+"s";
+        p.style.animationDelay = (Math.random()*4)+"s";
+        p.style.background = Math.random()>0.5
+          ? "rgba(56,212,201,0.45)"
+          : "rgba(124,58,237,0.45)";
+
+        container.appendChild(p);
+      }
+    })();
+
+    // Botón demo
+    document.getElementById('btn-demo').addEventListener('click',()=>{
+      alert('Demo rápida: aquí puedes abrir un modal o simulador.');
+    });
+  </script>
+
+</body>
+</html>
